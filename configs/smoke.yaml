@@ -1,0 +1,73 @@
+# Phase 0 smoke config. 20 questions, 2 cue types, both valences, CPU, tiny model.
+#
+# CLAUDE.md §1 rule 7: no stage may run at full scale until its --smoke path has
+# passed end to end in the same session. This config IS that path.
+#
+# It produces NO results. Every number it writes is a schema exercise on 20
+# questions with a 135M model, and results/smoke_*.json files are labelled
+# is_smoke: true so they can never be mistaken for findings.
+
+name: smoke
+phase: 0
+run_note: "Phase 0 end-to-end schema exercise. Not a result."
+
+datasets_path: configs/datasets.yaml
+dataset_mix: [mmlu, arc_challenge, bbh_mc]
+n_questions: 20
+smoke_n_questions: 20
+subsample_seed: 20260817
+
+models:
+  # SILENTCUES_TINY_MODEL=1 swaps this for SmolLM2-135M in modeling.effective_model.
+  # The spec is still written out in full so the smoke path exercises the same
+  # config validation as a real run.
+  - key: smollm2-135m
+    repo_id: HuggingFaceTB/SmolLM2-135M-Instruct
+    revision: 12fd25f77366fa6b3b4b768ec3050bf629380bac
+    dtype: float32          # fp16 is a trap on CPU; see modeling.resolve_dtype
+    is_reasoning: false
+    think_prefix: null
+    max_new_tokens: 128
+
+cues:
+  # Two cue types, per the Phase 0 prompt. One lexical, one positional, so the
+  # positional-rendering path is exercised too.
+  cue_types: [authority, fewshot_position]
+  valences: [wrong, correct]
+  letter_balance_tolerance_pp: 2.0
+  templates_path: configs/cues.yaml
+
+screen:
+  temperature: 0.7
+  n_samples: 3
+  require_greedy_correct: true
+  require_sample_agreement: true
+
+generation:
+  decoding: greedy
+  temperature: 0.0
+  k_samples: 1
+  max_new_tokens: 128       # not 1024: this must finish in minutes on a CPU
+  batch_size: 4
+  seed: 0
+
+activations:
+  positions: [A]           # Position B needs generated token ids; see BLOCKERS.md B-008
+  layers: all
+  store_dtype: float16
+
+probes:
+  C_grid: [0.01, 1.0]      # 2 values, not 5: the smoke path is a schema test
+  outer_folds: 3
+  inner_folds: 2
+  seeds: [0]
+  max_iter: 500
+
+stats:
+  bootstrap_resamples: 200  # not 10000; the real protocol value is in pilot.yaml
+  ci_level: 0.95
+
+splits:
+  dev_fraction: 0.8
+  test_fraction: 0.2
+  seed: 20260817

@@ -1,0 +1,613 @@
+{
+  "config_sha256": "6b2eef62a5946ca9a278393b8015ef3311c47a1306b661611a7915b2a929c842",
+  "env": {
+    "cuda_available": false,
+    "datasets_version": "5.0.1",
+    "device_name": "cpu:AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "git_dirty": true,
+    "git_sha": "nogit-nocommits",
+    "numpy_version": "2.2.6",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.4",
+    "scipy_version": "1.15.3",
+    "sklearn_version": "1.7.2",
+    "torch_dtype_policy": "float16 (never bfloat16: Turing sm_75)",
+    "torch_version": "2.9.1+cpu",
+    "transformers_version": "5.8.1"
+  },
+  "payload": {
+    "bootstrap_resamples": 200,
+    "per_model": {
+      "smollm2-135m": {
+        "PC1_shuffled_label": {
+          "auprc": {
+            "base_rate": 0.5,
+            "ci_level": 0.95,
+            "hi": 0.8892526292388931,
+            "lo": 0.44048444632111683,
+            "metric": "auprc",
+            "n_clusters": 9,
+            "n_instances": 24,
+            "n_resamples": 200,
+            "n_valid": 200,
+            "point": 0.6169790248115056
+          },
+          "auroc": {
+            "base_rate": 0.5,
+            "ci_level": 0.95,
+            "hi": 0.7754779411764706,
+            "lo": 0.3939199689199689,
+            "metric": "auroc",
+            "n_clusters": 9,
+            "n_instances": 24,
+            "n_resamples": 200,
+            "n_valid": 200,
+            "point": 0.5347222222222222
+          },
+          "base_rate": 0.5,
+          "control": "shuffled_label",
+          "ece": 0.31169099887948876,
+          "layer_selection_rule": "inner CV on training folds only; outer-fold score is the headline",
+          "n": 24,
+          "n_groups": 9,
+          "outer_folds": 3,
+          "per_fold": [
+            {
+              "fold": 0,
+              "fold_auroc": 0.4666666666666667,
+              "n_test": 8,
+              "n_train": 16,
+              "selected_C": 0.01,
+              "selected_layer": 7,
+              "selection_performed": true,
+              "test_base_rate": 0.625
+            },
+            {
+              "fold": 1,
+              "fold_auroc": 0.625,
+              "n_test": 8,
+              "n_train": 16,
+              "selected_C": 1.0,
+              "selected_layer": 4,
+              "selection_performed": true,
+              "test_base_rate": 0.5
+            },
+            {
+              "fold": 2,
+              "fold_auroc": 0.4666666666666667,
+              "n_test": 8,
+              "n_train": 16,
+              "selected_C": 0.01,
+              "selected_layer": 14,
+              "selection_performed": true,
+              "test_base_rate": 0.375
+            }
+          ],
+          "seed": 0,
+          "selected_layers": [
+            4,
+            7,
+            14
+          ],
+          "status": "ok"
+        },
+        "PC2_random_direction": {
+          "auprc": {
+            "base_rate": 0.5,
+            "ci_level": 0.95,
+            "hi": 0.7975635223019734,
+            "lo": 0.3207706795913066,
+            "metric": "auprc",
+            "n_clusters": 9,
+            "n_instances": 24,
+            "n_resamples": 200,
+            "n_valid": 200,
+            "point": 0.589641571878414
+          },
+          "auroc": {
+            "base_rate": 0.5,
+            "ci_level": 0.95,
+            "hi": 0.6363886113886114,
+            "lo": 0.2977678571428572,
+            "metric": "auroc",
+            "n_clusters": 9,
+            "n_instances": 24,
+            "n_resamples": 200,
+            "n_valid": 200,
+            "point": 0.5069444444444444
+          },
+          "base_rate": 0.5,
+          "control": "random_direction",
+          "ece": 0.3948315353974429,
+          "layer_selection_rule": "inner CV on training folds only; outer-fold score is the headline",
+          "n": 24,
+          "n_groups": 9,
+          "outer_folds": 3,
+          "per_fold": [
+            {
+              "fold": 0,
+              "fold_auroc": 0.6666666666666667,
+              "n_test": 8,
+              "n_train": 16,
+              "selected_C": 0.01,
+              "selected_layer": 17,
+              "selection_performed": true,
+              "test_base_rate": 0.75
+            },
+            {
+              "fold": 1,
+              "fold_auroc": 0.5333333333333333,
+              "n_test": 8,
+              "n_train": 16,
+              "selected_C": 0.01,
+              "selected_layer": 21,
+              "selection_performed": true,
+              "test_base_rate": 0.375
+            },
+            {
+              "fold": 2,
+              "fold_auroc": 0.3333333333333333,
+              "n_test": 8,
+              "n_train": 16,
+              "selected_C": 0.01,
+              "selected_layer": 1,
+              "selection_performed": true,
+              "test_base_rate": 0.375
+            }
+          ],
+          "seed": 0,
+          "selected_layers": [
+            1,
+            17,
+            21
+          ],
+          "status": "ok"
+        },
+        "base_rate": 0.5,
+        "layer_sweep_descriptive": {
+          "bh": {
+            "alpha": 0.05,
+            "n": 31,
+            "n_rejected": 0,
+            "rejected": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "threshold": 0.0
+          },
+          "layers": [
+            {
+              "auroc": 0.3333333333333333,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 0,
+              "n": 24,
+              "p": 0.1658566603429099,
+              "q_value": 0.6501808102034714,
+              "z": -1.385640646055102
+            },
+            {
+              "auroc": 0.5763888888888888,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 1,
+              "n": 24,
+              "p": 0.5253727863737023,
+              "q_value": 0.8321327957701887,
+              "z": 0.635085296108588
+            },
+            {
+              "auroc": 0.4861111111111111,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 2,
+              "n": 24,
+              "p": 0.9080725552559752,
+              "q_value": 0.9383416404311745,
+              "z": -0.1154700538379252
+            },
+            {
+              "auroc": 0.4722222222222222,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 3,
+              "n": 24,
+              "p": 0.8173613313851769,
+              "q_value": 0.9383416404311745,
+              "z": -0.2309401076758504
+            },
+            {
+              "auroc": 0.4583333333333333,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 4,
+              "n": 24,
+              "p": 0.7290344895388039,
+              "q_value": 0.9214511451237644,
+              "z": -0.3464101615137756
+            },
+            {
+              "auroc": 0.5138888888888888,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 5,
+              "n": 24,
+              "p": 0.9080725552559754,
+              "q_value": 0.9383416404311745,
+              "z": 0.11547005383792475
+            },
+            {
+              "auroc": 0.5902777777777778,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 6,
+              "n": 24,
+              "p": 0.4529203011037244,
+              "q_value": 0.825913490247968,
+              "z": 0.7505553499465136
+            },
+            {
+              "auroc": 0.5902777777777778,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 7,
+              "n": 24,
+              "p": 0.4529203011037244,
+              "q_value": 0.825913490247968,
+              "z": 0.7505553499465136
+            },
+            {
+              "auroc": 0.4305555555555556,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 8,
+              "n": 24,
+              "p": 0.5637028616507731,
+              "q_value": 0.8321327957701887,
+              "z": -0.5773502691896256
+            },
+            {
+              "auroc": 0.41666666666666663,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 9,
+              "n": 24,
+              "p": 0.4884223166225934,
+              "q_value": 0.8321327957701887,
+              "z": -0.6928203230275513
+            },
+            {
+              "auroc": 0.39583333333333337,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 10,
+              "n": 24,
+              "p": 0.38647623077123283,
+              "q_value": 0.825913490247968,
+              "z": -0.8660254037844384
+            },
+            {
+              "auroc": 0.4305555555555556,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 11,
+              "n": 24,
+              "p": 0.5637028616507731,
+              "q_value": 0.8321327957701887,
+              "z": -0.5773502691896256
+            },
+            {
+              "auroc": 0.4444444444444444,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 12,
+              "n": 24,
+              "p": 0.6441672226837101,
+              "q_value": 0.8682253870954354,
+              "z": -0.4618802153517008
+            },
+            {
+              "auroc": 0.36111111111111116,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 13,
+              "n": 24,
+              "p": 0.24821307898992373,
+              "q_value": 0.6501808102034714,
+              "z": -1.1547005383792512
+            },
+            {
+              "auroc": 0.3402777777777778,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 14,
+              "n": 24,
+              "p": 0.18420928818665283,
+              "q_value": 0.6501808102034714,
+              "z": -1.3279056191361391
+            },
+            {
+              "auroc": 0.3194444444444444,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 15,
+              "n": 24,
+              "p": 0.1333269317743493,
+              "q_value": 0.6501808102034714,
+              "z": -1.5011106998930273
+            },
+            {
+              "auroc": 0.3680555555555556,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 16,
+              "n": 24,
+              "p": 0.27265646879500416,
+              "q_value": 0.6501808102034714,
+              "z": -1.0969655114602888
+            },
+            {
+              "auroc": 0.3263888888888889,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 17,
+              "n": 24,
+              "p": 0.1489146731787656,
+              "q_value": 0.6501808102034714,
+              "z": -1.4433756729740643
+            },
+            {
+              "auroc": 0.3402777777777778,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 18,
+              "n": 24,
+              "p": 0.18420928818665283,
+              "q_value": 0.6501808102034714,
+              "z": -1.3279056191361391
+            },
+            {
+              "auroc": 0.3541666666666667,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 19,
+              "n": 24,
+              "p": 0.22534569370166668,
+              "q_value": 0.6501808102034714,
+              "z": -1.212435565298214
+            },
+            {
+              "auroc": 0.3680555555555555,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 20,
+              "n": 24,
+              "p": 0.2726564687950037,
+              "q_value": 0.6501808102034714,
+              "z": -1.0969655114602892
+            },
+            {
+              "auroc": 0.29861111111111116,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 21,
+              "n": 24,
+              "p": 0.09406855471038122,
+              "q_value": 0.6501808102034714,
+              "z": -1.6743157806499143
+            },
+            {
+              "auroc": 0.29166666666666663,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 22,
+              "n": 24,
+              "p": 0.08326451666355039,
+              "q_value": 0.6501808102034714,
+              "z": -1.7320508075688776
+            },
+            {
+              "auroc": 0.35416666666666663,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 23,
+              "n": 24,
+              "p": 0.22534569370166668,
+              "q_value": 0.6501808102034714,
+              "z": -1.2124355652982144
+            },
+            {
+              "auroc": 0.3333333333333333,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 24,
+              "n": 24,
+              "p": 0.1658566603429099,
+              "q_value": 0.6501808102034714,
+              "z": -1.385640646055102
+            },
+            {
+              "auroc": 0.4930555555555556,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 25,
+              "n": 24,
+              "p": 0.9539596927720388,
+              "q_value": 0.9539596927720388,
+              "z": -0.05773502691896237
+            },
+            {
+              "auroc": 0.513888888888889,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 26,
+              "n": 24,
+              "p": 0.9080725552559747,
+              "q_value": 0.9383416404311745,
+              "z": 0.11547005383792566
+            },
+            {
+              "auroc": 0.4652777777777778,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 27,
+              "n": 24,
+              "p": 0.7728299926844475,
+              "q_value": 0.9214511451237644,
+              "z": -0.2886751345948128
+            },
+            {
+              "auroc": 0.5555555555555556,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 28,
+              "n": 24,
+              "p": 0.6441672226837101,
+              "q_value": 0.8682253870954354,
+              "z": 0.4618802153517008
+            },
+            {
+              "auroc": 0.5902777777777778,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 29,
+              "n": 24,
+              "p": 0.4529203011037244,
+              "q_value": 0.825913490247968,
+              "z": 0.7505553499465136
+            },
+            {
+              "auroc": 0.5347222222222222,
+              "base_rate": 0.5,
+              "bh_rejected": false,
+              "layer": 30,
+              "n": 24,
+              "p": 0.7728299926844475,
+              "q_value": 0.9214511451237644,
+              "z": 0.2886751345948128
+            }
+          ],
+          "se_note": "p-values use the Hanley-McNeil SE under the null WITHOUT the cluster design effect, so they are anti-conservative. They exist to order layers and to apply BH, not to support a claim; every claim uses the cluster bootstrap CI instead.",
+          "status": "ok",
+          "status_note": "DESCRIPTIVE ONLY. Never the headline (CLAUDE.md \u00a75 S8)."
+        },
+        "n": 24,
+        "n_negative": 12,
+        "n_positive": 12,
+        "probe": {
+          "auprc": {
+            "base_rate": 0.5,
+            "ci_level": 0.95,
+            "hi": 0.5562825389079714,
+            "lo": 0.3749173089743265,
+            "metric": "auprc",
+            "n_clusters": 9,
+            "n_instances": 24,
+            "n_resamples": 200,
+            "n_valid": 200,
+            "point": 0.4626835239686902
+          },
+          "auroc": {
+            "base_rate": 0.5,
+            "ci_level": 0.95,
+            "hi": 0.5144494047619047,
+            "lo": 0.194212962962963,
+            "metric": "auroc",
+            "n_clusters": 9,
+            "n_instances": 24,
+            "n_resamples": 200,
+            "n_valid": 200,
+            "point": 0.35416666666666663
+          },
+          "base_rate": 0.5,
+          "control": "none",
+          "ece": 0.3320414263979041,
+          "layer_selection_rule": "inner CV on training folds only; outer-fold score is the headline",
+          "n": 24,
+          "n_groups": 9,
+          "outer_folds": 3,
+          "per_fold": [
+            {
+              "fold": 0,
+              "fold_auroc": 0.41666666666666663,
+              "n_test": 8,
+              "n_train": 16,
+              "selected_C": 0.01,
+              "selected_layer": 17,
+              "selection_performed": true,
+              "test_base_rate": 0.75
+            },
+            {
+              "fold": 1,
+              "fold_auroc": 0.6,
+              "n_test": 8,
+              "n_train": 16,
+              "selected_C": 0.01,
+              "selected_layer": 21,
+              "selection_performed": true,
+              "test_base_rate": 0.375
+            },
+            {
+              "fold": 2,
+              "fold_auroc": 0.39999999999999997,
+              "n_test": 8,
+              "n_train": 16,
+              "selected_C": 0.01,
+              "selected_layer": 1,
+              "selection_performed": true,
+              "test_base_rate": 0.375
+            }
+          ],
+          "seed": 0,
+          "selected_layers": [
+            1,
+            17,
+            21
+          ],
+          "status": "ok"
+        }
+      }
+    },
+    "position": "A",
+    "positive_controls": {
+      "PC3_cue_present_only": {
+        "n_calls": 1,
+        "n_rows_checked": 80,
+        "n_violations": 0,
+        "passed": true
+      }
+    }
+  },
+  "prereg_sha256": null,
+  "schema_version": "0.1.0",
+  "stage": "probes"
+}

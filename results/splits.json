@@ -1,0 +1,42 @@
+{
+  "config_sha256": "6b2eef62a5946ca9a278393b8015ef3311c47a1306b661611a7915b2a929c842",
+  "env": {
+    "cuda_available": false,
+    "datasets_version": "5.0.1",
+    "device_name": "cpu:AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "git_dirty": true,
+    "git_sha": "nogit-nocommits",
+    "numpy_version": "2.2.6",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.4",
+    "scipy_version": "1.15.3",
+    "sklearn_version": "1.7.2",
+    "torch_dtype_policy": "float16 (never bfloat16: Turing sm_75)",
+    "torch_version": "2.9.1+cpu",
+    "transformers_version": "5.8.1"
+  },
+  "payload": {
+    "dev_fraction": 0.8,
+    "n_dev_groups": 15,
+    "n_dev_questions": 16,
+    "n_test_groups": 3,
+    "n_test_questions": 4,
+    "per_stratum": {
+      "arc_challenge": {
+        "n_dev": 1,
+        "n_groups": 1,
+        "n_test": 0
+      },
+      "mmlu": {
+        "n_dev": 14,
+        "n_groups": 17,
+        "n_test": 3
+      }
+    },
+    "seed": 20260817,
+    "stratify_by": "dataset"
+  },
+  "prereg_sha256": null,
+  "schema_version": "0.1.0",
+  "stage": "splits"
+}

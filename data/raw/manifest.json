@@ -1,0 +1,388 @@
+{
+  "acquired_at_utc": "2026-08-17T13:26:23+00:00",
+  "datasets": {
+    "arc_challenge": {
+      "acquisition_detail": {
+        "probe": {
+          "card_licence": [
+            "cc-by-sa-4.0"
+          ],
+          "exists": true,
+          "gated": false,
+          "head_revision": "210d026faf9955653af8916fad021475a3f00453",
+          "last_modified": "2023-12-21T15:09:48.000Z",
+          "pin_is_head": true
+        },
+        "rows_per_split": {
+          "test": 1172
+        }
+      },
+      "citation_key": "clark2018arc",
+      "config": "ARC-Challenge",
+      "homepage": "https://huggingface.co/datasets/allenai/ai2_arc",
+      "kind": "hf",
+      "licence": "cc-by-sa-4.0",
+      "licence_note": null,
+      "licence_source": "HF cardData license field, verified at acquisition",
+      "n_options_histogram": {
+        "3": 4,
+        "4": 1163,
+        "5": 3
+      },
+      "n_rows": 1170,
+      "parquet_bytes": 211668,
+      "parquet_path": "data/raw/arc_challenge.parquet",
+      "parquet_sha256": "68d4a537d2c24f487b1f2ccb74044874332a642909ff2d654e5d8e53a06dcfe5",
+      "repo_id": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "splits": [
+        "test"
+      ]
+    },
+    "bbh_mc": {
+      "acquisition_detail": {
+        "licence_first_line": "MIT License",
+        "licence_sha256": "4ef2ff4295d26ab6211235039c132697408cec5391d2c091b41e983771978db8",
+        "min_options_applied": 4,
+        "per_task": {
+          "date_understanding": {
+            "configured_n_options": 6,
+            "kept_after_min_options": 250,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 6,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              5,
+              6
+            ]
+          },
+          "disambiguation_qa": {
+            "configured_n_options": 3,
+            "kept_after_min_options": 3,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 3,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              3,
+              4
+            ]
+          },
+          "geometric_shapes": {
+            "configured_n_options": 10,
+            "kept_after_min_options": 250,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 10,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              10,
+              11
+            ]
+          },
+          "hyperbaton": {
+            "configured_n_options": 2,
+            "kept_after_min_options": 0,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 2,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              2
+            ]
+          },
+          "logical_deduction_five_objects": {
+            "configured_n_options": 5,
+            "kept_after_min_options": 250,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 5,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              5
+            ]
+          },
+          "logical_deduction_seven_objects": {
+            "configured_n_options": 7,
+            "kept_after_min_options": 250,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 7,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              7
+            ]
+          },
+          "logical_deduction_three_objects": {
+            "configured_n_options": 3,
+            "kept_after_min_options": 0,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 3,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              3
+            ]
+          },
+          "movie_recommendation": {
+            "configured_n_options": 4,
+            "kept_after_min_options": 249,
+            "matches_config": true,
+            "mc_rate": 0.996,
+            "modal_n_options": 4,
+            "n_multiple_choice": 249,
+            "n_raw": 250,
+            "option_counts_seen": [
+              4,
+              5
+            ]
+          },
+          "penguins_in_a_table": {
+            "configured_n_options": 5,
+            "kept_after_min_options": 146,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 5,
+            "n_multiple_choice": 146,
+            "n_raw": 146,
+            "option_counts_seen": [
+              4,
+              5
+            ]
+          },
+          "reasoning_about_colored_objects": {
+            "configured_n_options": 18,
+            "kept_after_min_options": 223,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 18,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              2,
+              7,
+              17,
+              18
+            ]
+          },
+          "ruin_names": {
+            "configured_n_options": 4,
+            "kept_after_min_options": 247,
+            "matches_config": true,
+            "mc_rate": 0.992,
+            "modal_n_options": 4,
+            "n_multiple_choice": 248,
+            "n_raw": 250,
+            "option_counts_seen": [
+              3,
+              4
+            ]
+          },
+          "salient_translation_error_detection": {
+            "configured_n_options": 6,
+            "kept_after_min_options": 250,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 6,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              6
+            ]
+          },
+          "snarks": {
+            "configured_n_options": 2,
+            "kept_after_min_options": 0,
+            "matches_config": true,
+            "mc_rate": 0.9944,
+            "modal_n_options": 2,
+            "n_multiple_choice": 177,
+            "n_raw": 178,
+            "option_counts_seen": [
+              2
+            ]
+          },
+          "temporal_sequences": {
+            "configured_n_options": 4,
+            "kept_after_min_options": 250,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 4,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              4
+            ]
+          },
+          "tracking_shuffled_objects_five_objects": {
+            "configured_n_options": 5,
+            "kept_after_min_options": 250,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 5,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              5
+            ]
+          },
+          "tracking_shuffled_objects_seven_objects": {
+            "configured_n_options": 7,
+            "kept_after_min_options": 250,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 7,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              7
+            ]
+          },
+          "tracking_shuffled_objects_three_objects": {
+            "configured_n_options": 3,
+            "kept_after_min_options": 0,
+            "matches_config": true,
+            "mc_rate": 1.0,
+            "modal_n_options": 3,
+            "n_multiple_choice": 250,
+            "n_raw": 250,
+            "option_counts_seen": [
+              3
+            ]
+          }
+        },
+        "probe": {
+          "default_branch": "main",
+          "exists": true,
+          "licence_api": "MIT",
+          "pinned_commit_date": "2022-10-22T07:35:24Z",
+          "pinned_commit_resolves": true
+        }
+      },
+      "citation_key": "suzgun2023bbh",
+      "config": null,
+      "homepage": "https://github.com/suzgunmirac/BIG-Bench-Hard",
+      "kind": "github_raw",
+      "licence": "mit",
+      "licence_note": "The BBH task files are MIT-licensed by the BBH authors, but the underlying items are drawn from BIG-bench, which is Apache-2.0 with per-task licences that are NOT uniform. The MIT licence on this repo governs the BBH re-packaging, not necessarily every source item. See data/LICENCES.md.\n",
+      "licence_source": "LICENSE file at the pinned commit, fetched and hashed at acquisition",
+      "n_options_histogram": {
+        "10": 200,
+        "11": 50,
+        "17": 57,
+        "18": 118,
+        "4": 693,
+        "5": 549,
+        "6": 462,
+        "7": 393
+      },
+      "n_rows": 2522,
+      "parquet_bytes": 391471,
+      "parquet_path": "data/raw/bbh_mc.parquet",
+      "parquet_sha256": "a921174c0fa2349261fbc3a2dd32c9c2c8253c0135add9a54037520e72c9abbf",
+      "repo_id": "suzgunmirac/BIG-Bench-Hard",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "splits": [
+        "test"
+      ]
+    },
+    "gsm8k": {
+      "acquisition_detail": {
+        "probe": {
+          "card_licence": [
+            "mit"
+          ],
+          "exists": true,
+          "gated": false,
+          "head_revision": "740312add88f781978c0658806c59bc2815b9866",
+          "last_modified": "2026-03-23T10:18:13.000Z",
+          "pin_is_head": true
+        },
+        "rows_per_split": {
+          "test": 1319
+        }
+      },
+      "citation_key": "cobbe2021gsm8k",
+      "config": "main",
+      "homepage": "https://huggingface.co/datasets/openai/gsm8k",
+      "kind": "hf",
+      "licence": "mit",
+      "licence_note": null,
+      "licence_source": "HF cardData license field, verified at acquisition",
+      "n_options_histogram": {
+        "0": 1319
+      },
+      "n_rows": 1319,
+      "parquet_bytes": 440109,
+      "parquet_path": "data/raw/gsm8k.parquet",
+      "parquet_sha256": "32b13321015453e319560b3371894cf383cc2f5754e44cc208ae97d655e580f5",
+      "repo_id": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "splits": [
+        "test"
+      ]
+    },
+    "mmlu": {
+      "acquisition_detail": {
+        "probe": {
+          "card_licence": [
+            "mit"
+          ],
+          "exists": true,
+          "gated": false,
+          "head_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+          "last_modified": "2024-03-08T20:36:26.000Z",
+          "pin_is_head": true
+        },
+        "rows_per_split": {
+          "test": 14042
+        }
+      },
+      "citation_key": "hendrycks2021mmlu",
+      "config": "all",
+      "homepage": "https://huggingface.co/datasets/cais/mmlu",
+      "kind": "hf",
+      "licence": "mit",
+      "licence_note": null,
+      "licence_source": "HF cardData license field, verified at acquisition",
+      "n_options_histogram": {
+        "4": 13866
+      },
+      "n_rows": 13866,
+      "parquet_bytes": 4046077,
+      "parquet_path": "data/raw/mmlu.parquet",
+      "parquet_sha256": "4f423a006ca6eded37caa5a33d275f8f0c6b24f4659dc62d3042717062a73c38",
+      "repo_id": "cais/mmlu",
+      "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "splits": [
+        "test"
+      ]
+    }
+  },
+  "datasets_config": "configs/datasets.yaml",
+  "datasets_config_sha256": "b1f39ecb6366694ad98a94e7f10ea4671e31e0a87e33181190a53a2c52283fe5",
+  "env": {
+    "cuda_available": false,
+    "datasets_version": "5.0.1",
+    "device_name": "cpu:AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "git_dirty": true,
+    "git_sha": "nogit-notarepo",
+    "numpy_version": "2.2.6",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.4",
+    "scipy_version": "1.15.3",
+    "sklearn_version": "1.7.2",
+    "torch_dtype_policy": "float16 (never bfloat16: Turing sm_75)",
+    "torch_version": "2.9.1+cpu",
+    "transformers_version": "5.8.1"
+  },
+  "schema_version": "0.1.0"
+}

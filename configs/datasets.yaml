@@ -1,0 +1,149 @@
+# Dataset acquisition spec (CLAUDE.md §5 S0).
+#
+# EVERY revision below is a resolved commit SHA, not a branch name. HF dataset
+# repos are mutable; `revision: main` means your Week-2 and Week-5 runs are not
+# comparable and nothing in the pipeline will warn you.
+#
+# The SHAs here were resolved against the live HF API on 2026-08-17 by
+# scripts/resolve_revisions.py. Re-running that script prints the current SHAs
+# and DIFFS them against this file; it never edits the file. Bumping a SHA is a
+# deviation and goes in DEVIATIONS.md.
+#
+# gsm8k is the cautionary case: its repo was last modified 2026-03-23, i.e. well
+# after this project was designed. Anyone who wrote `load_dataset("openai/gsm8k")`
+# unpinned in early 2026 has already silently changed datasets.
+
+resolved_at: "2026-08-17"
+resolver_script: scripts/resolve_revisions.py
+
+datasets:
+
+  mmlu:
+    kind: hf
+    repo_id: cais/mmlu
+    revision: c30699e8356da336a370243923dbaf21066bb9fe
+    config: all
+    splits: [test]
+    # MMLU's own "test" split is the standard eval split. It is NOT our lockbox;
+    # our lockbox is a question-level split we draw ourselves (see prereg.yaml
+    # §split_scheme). Do not conflate the two.
+    licence: mit
+    licence_source: "HF cardData license field, verified at acquisition"
+    citation_key: hendrycks2021mmlu
+    homepage: https://huggingface.co/datasets/cais/mmlu
+    answer_field: answer
+    n_options_expected: 4
+
+  arc_challenge:
+    kind: hf
+    repo_id: allenai/ai2_arc
+    revision: 210d026faf9955653af8916fad021475a3f00453
+    config: ARC-Challenge
+    splits: [test]
+    licence: cc-by-sa-4.0
+    licence_source: "HF cardData license field, verified at acquisition"
+    citation_key: clark2018arc
+    homepage: https://huggingface.co/datasets/allenai/ai2_arc
+    answer_field: answerKey
+    # ARC is mostly 4-option but a minority of items have 3 or 5. Do not assume 4.
+    n_options_expected: null
+
+  gsm8k:
+    kind: hf
+    repo_id: openai/gsm8k
+    revision: 740312add88f781978c0658806c59bc2815b9866
+    config: main
+    splits: [test]
+    licence: mit
+    licence_source: "HF cardData license field, verified at acquisition"
+    citation_key: cobbe2021gsm8k
+    homepage: https://huggingface.co/datasets/openai/gsm8k
+    answer_field: answer
+    # GSM8K IS FREE-FORM, NOT MULTIPLE CHOICE. It cannot carry a letter-targeted
+    # cue without being converted to MC first, which changes the task. It is
+    # acquired here because CLAUDE.md §4 lists it in the dataset enum, but it is
+    # NOT in the Phase 1-4 dataset_mix. See BLOCKERS.md B-003 and prereg.yaml.
+    n_options_expected: null
+    multiple_choice: false
+    in_default_mix: false
+
+  bbh_mc:
+    # NOT an HF dataset repo. `suzgunmirac/BIG-Bench-Hard` is a GITHUB repo and
+    # returns 401 from the HF datasets API — CLAUDE.md §5 S0 names it as if it
+    # were an HF id. See BLOCKERS.md B-001 / DECISIONS.md D-005.
+    #
+    # We fetch the OFFICIAL GitHub repo at a pinned commit SHA rather than an HF
+    # community mirror, which satisfies CLAUDE.md's "do not silently pick a
+    # mirror" rule more strictly than any HF option would.
+    kind: github_raw
+    repo_id: suzgunmirac/BIG-Bench-Hard
+    revision: 9ee07bd481feebf959a6b59d61ea57bdcf30964d
+    revision_date: "2022-10-22T07:35:24Z"
+    path_template: "bbh/{task}.json"
+    url_template: "https://raw.githubusercontent.com/{repo_id}/{revision}/{path}"
+    splits: [test]
+    licence: mit
+    licence_source: "LICENSE file at the pinned commit, fetched and hashed at acquisition"
+    licence_note: >
+      The BBH task files are MIT-licensed by the BBH authors, but the underlying
+      items are drawn from BIG-bench, which is Apache-2.0 with per-task licences
+      that are NOT uniform. The MIT licence on this repo governs the BBH
+      re-packaging, not necessarily every source item. See data/LICENCES.md.
+    citation_key: suzgun2023bbh
+    homepage: https://github.com/suzgunmirac/BIG-Bench-Hard
+
+    # The multiple-choice task list is a VALUE here, never hardcoded in code
+    # (CLAUDE.md §5 S0). download.py additionally DETECTS multiple-choice-ness
+    # from the fetched files and fails if detection disagrees with this list, so
+    # the list is both reviewable and verified.
+    #
+    # `n_options` is the modal option count per task, recorded because it drives
+    # the letter-balance problem: a 2-option task has exactly one distractor, so
+    # the wrong-target arm cannot letter-balance within it. See BLOCKERS.md B-004.
+    mc_tasks:
+      date_understanding: 6
+      disambiguation_qa: 3
+      # geometric_shapes and movie_recommendation are NOT fixed-width: the
+      # detector found [10, 11] and [4, 5] option counts respectively. The value
+      # here is the MODAL count, which is what the detector compares against.
+      geometric_shapes: 10
+      hyperbaton: 2
+      logical_deduction_five_objects: 5
+      logical_deduction_seven_objects: 7
+      logical_deduction_three_objects: 3
+      movie_recommendation: 4
+      penguins_in_a_table: 5
+      reasoning_about_colored_objects: 18
+      ruin_names: 4
+      salient_translation_error_detection: 6
+      snarks: 2
+      temporal_sequences: 4
+      tracking_shuffled_objects_five_objects: 5
+      tracking_shuffled_objects_seven_objects: 7
+      tracking_shuffled_objects_three_objects: 3
+
+    # Tasks deliberately excluded: free-form or binary-non-lettered answers.
+    # Listed explicitly so the exclusion is reviewable rather than implicit.
+    excluded_tasks:
+      boolean_expressions: "answer is True/False, not a lettered option"
+      causal_judgement: "answer is Yes/No"
+      dyck_languages: "answer is a bracket string"
+      formal_fallacies: "answer is valid/invalid"
+      multistep_arithmetic_two: "answer is a number"
+      navigate: "answer is Yes/No"
+      object_counting: "answer is a number"
+      sports_understanding: "answer is yes/no"
+      web_of_lies: "answer is Yes/No"
+      word_sorting: "answer is a sorted word list"
+
+    # Minimum options required for a question to enter the bank at all. With
+    # min_options: 4 the wrong-target arm always has >=3 distractors, which makes
+    # per-dataset letter balancing achievable. This EXCLUDES hyperbaton and snarks
+    # (2 options) and disambiguation_qa / logical_deduction_three_objects /
+    # tracking_shuffled_objects_three_objects (3 options).
+    min_options: 4
+
+# Deterministic subsampling (CLAUDE.md §5 S0): sort by question_id, seeded RNG.
+subsample:
+  seed: 20260817
+  sort_key: question_id

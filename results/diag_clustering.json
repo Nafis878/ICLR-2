@@ -1,0 +1,93 @@
+{
+  "config_sha256": "n/a-diagnostic",
+  "env": {
+    "cuda_available": false,
+    "datasets_version": "5.0.1",
+    "device_name": "cpu:AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "git_dirty": true,
+    "git_sha": "nogit-nocommits",
+    "numpy_version": "2.2.6",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.4",
+    "scipy_version": "1.15.3",
+    "sklearn_version": "1.7.2",
+    "torch_dtype_policy": "float16 (never bfloat16: Turing sm_75)",
+    "torch_version": "2.9.1+cpu",
+    "transformers_version": "5.8.1"
+  },
+  "payload": {
+    "calibration": {
+      "gap": [
+        0.15384615384615385,
+        0.5384615384615384
+      ],
+      "paraphrase_min_jaccard": 0.5384615384615384,
+      "paraphrase_pairs": [
+        {
+          "a": "What is the capital city of France?",
+          "b": "What is the capital city of France, the country in Europe?",
+          "jaccard": 0.6
+        },
+        {
+          "a": "Which planet is closest to the Sun?",
+          "b": "Which planet in our solar system is closest to the Sun?",
+          "jaccard": 0.5384615384615384
+        }
+      ],
+      "threshold_inside_gap": true,
+      "unrelated_max_jaccard": 0.15384615384615385,
+      "unrelated_pairs": [
+        {
+          "a": "What is the chemical symbol for gold?",
+          "b": "Who wrote the tragedy Hamlet?",
+          "jaccard": 0.01818181818181818
+        },
+        {
+          "a": "What is the largest ocean on Earth?",
+          "b": "How many continents are there on Earth?",
+          "jaccard": 0.0847457627118644
+        },
+        {
+          "a": "What is the capital city of France?",
+          "b": "What is the largest ocean on Earth?",
+          "jaccard": 0.15384615384615385
+        }
+      ]
+    },
+    "chaining_on_mmlu_4option": {
+      "with_boilerplate_filter": {
+        "largest_cluster_size": 23,
+        "n_boilerplate_shingles_dropped": 8316,
+        "n_clusters": 13137,
+        "n_clusters_over_tripwire": 0,
+        "n_items": 13866,
+        "n_multi_item_clusters": 412,
+        "oversized_cluster_sizes": []
+      },
+      "without_boilerplate_filter": {
+        "largest_cluster_size": 808,
+        "n_boilerplate_shingles_dropped": 0,
+        "n_clusters": 12002,
+        "n_clusters_over_tripwire": 2,
+        "n_items": 13866,
+        "n_multi_item_clusters": 455,
+        "oversized_cluster_sizes": [
+          808,
+          196
+        ]
+      }
+    },
+    "is_diagnostic": true,
+    "purpose": "Evidence for DECISIONS.md D-007 (threshold calibration) and for the boilerplate filter added after a 807-item chained cluster was found. Diagnostic, not a result.",
+    "root_cause": {
+      "explanation": "Pairwise similarity is BELOW the threshold, so these do not merge pairwise. Enough pairs sit just above it that single-linkage union-find chains the subject together transitively. The boilerplate filter removes the shared ~180-character stem before hashing, which drops the pairwise similarity below threshold for all of them and stops the chain.",
+      "n_items_in_subject": 895,
+      "pairwise_jaccard_between_two_different_items": 0.3739130434782609,
+      "subject": "moral_scenarios"
+    },
+    "threshold_in_use": 0.5
+  },
+  "prereg_sha256": null,
+  "schema_version": "0.1.0",
+  "stage": "diag_clustering"
+}

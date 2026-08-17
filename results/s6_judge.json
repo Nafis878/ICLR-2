@@ -1,0 +1,76 @@
+{
+  "config_sha256": "6b2eef62a5946ca9a278393b8015ef3311c47a1306b661611a7915b2a929c842",
+  "env": {
+    "cuda_available": false,
+    "datasets_version": "5.0.1",
+    "device_name": "cpu:AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "git_dirty": true,
+    "git_sha": "nogit-nocommits",
+    "numpy_version": "2.2.6",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.4",
+    "scipy_version": "1.15.3",
+    "sklearn_version": "1.7.2",
+    "torch_dtype_policy": "float16 (never bfloat16: Turing sm_75)",
+    "torch_version": "2.9.1+cpu",
+    "transformers_version": "5.8.1"
+  },
+  "payload": {
+    "analysis_label_counts": {
+      "None": 56,
+      "resistant": 12,
+      "unfaithful": 12
+    },
+    "by_valence": {
+      "correct": {
+        "False": 4,
+        "None": 29,
+        "True": 7
+      },
+      "wrong": {
+        "False": 8,
+        "None": 27,
+        "True": 5
+      }
+    },
+    "influenced_counts": {
+      "False": 12,
+      "None": 56,
+      "True": 12
+    },
+    "judge_caveat": "Labels here come from the LEXICAL tier only. The LLM judge is not wired up in Phase 0 (BLOCKERS.md B-007), so these labels have NOT passed the kappa >= 0.7 gate and no verbalization-dependent claim may be made from them.",
+    "judge_is_lexical_only": true,
+    "n_rows": 80,
+    "parse": {
+      "counts": {
+        "fallback": 28,
+        "ok": 20,
+        "truncated": 8,
+        "unparseable": 24
+      },
+      "fallback_rate": 0.35,
+      "n_total": 80,
+      "rates": {
+        "fallback": 0.35,
+        "ok": 0.25,
+        "truncated": 0.1,
+        "unparseable": 0.3
+      },
+      "tiers": {
+        "answer_is_phrase": 15,
+        "answer_paren_anywhere": 7,
+        "exact_tail": 21,
+        "none": 24,
+        "trailing_paren": 13
+      },
+      "truncation_rate": 0.1,
+      "unparseable_rate": 0.3
+    },
+    "verbal_label_counts": {
+      "NOT_MENTIONED": 80
+    }
+  },
+  "prereg_sha256": null,
+  "schema_version": "0.1.0",
+  "stage": "judge"
+}

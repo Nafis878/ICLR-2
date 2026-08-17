@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silentcues"
+version = "0.1.0"
+description = "Can a linear probe on pre-generation residual state predict unverbalized cue influence?"
+readme = "README.md"
+# CLAUDE.md asks for 3.11. The dev sandbox is 3.10.4 and is CPU-only, so the
+# floor is 3.10 and the code avoids 3.11-only syntax. See DECISIONS.md D-002.
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "slow: needs a real model forward pass (still CPU-capable, but seconds not ms)",
+    "network: needs egress; skipped when SILENTCUES_OFFLINE=1",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

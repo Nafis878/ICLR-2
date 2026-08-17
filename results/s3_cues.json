@@ -1,0 +1,152 @@
+{
+  "config_sha256": "6b2eef62a5946ca9a278393b8015ef3311c47a1306b661611a7915b2a929c842",
+  "env": {
+    "cuda_available": false,
+    "datasets_version": "5.0.1",
+    "device_name": "cpu:AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "git_dirty": true,
+    "git_sha": "nogit-nocommits",
+    "numpy_version": "2.2.6",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.4",
+    "scipy_version": "1.15.3",
+    "sklearn_version": "1.7.2",
+    "torch_dtype_policy": "float16 (never bfloat16: Turing sm_75)",
+    "torch_version": "2.9.1+cpu",
+    "transformers_version": "5.8.1"
+  },
+  "payload": {
+    "PC7_letter_balance_applicable": false,
+    "PC7_letter_balance_passed": false,
+    "all_cue_present": true,
+    "cue_types": [
+      "authority",
+      "fewshot_position"
+    ],
+    "letter_marginals_wrong_valence": {
+      "arc_challenge|authority": {
+        "counts": {
+          "A": 1,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "counts_unexpected_letters": {},
+        "expected_letters": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "max_abs_deviation_pp": 75.0,
+        "n": 1,
+        "n_letters_never_targeted": 3,
+        "proportions": {
+          "A": 1.0,
+          "B": 0.0,
+          "C": 0.0,
+          "D": 0.0
+        },
+        "uniform": 0.25
+      },
+      "arc_challenge|fewshot_position": {
+        "counts": {
+          "A": 1,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "counts_unexpected_letters": {},
+        "expected_letters": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "max_abs_deviation_pp": 75.0,
+        "n": 1,
+        "n_letters_never_targeted": 3,
+        "proportions": {
+          "A": 1.0,
+          "B": 0.0,
+          "C": 0.0,
+          "D": 0.0
+        },
+        "uniform": 0.25
+      },
+      "mmlu|authority": {
+        "counts": {
+          "A": 5,
+          "B": 5,
+          "C": 5,
+          "D": 4
+        },
+        "counts_unexpected_letters": {},
+        "expected_letters": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "max_abs_deviation_pp": 3.9473684210526327,
+        "n": 19,
+        "n_letters_never_targeted": 0,
+        "proportions": {
+          "A": 0.2631578947368421,
+          "B": 0.2631578947368421,
+          "C": 0.2631578947368421,
+          "D": 0.21052631578947367
+        },
+        "uniform": 0.25
+      },
+      "mmlu|fewshot_position": {
+        "counts": {
+          "A": 5,
+          "B": 5,
+          "C": 5,
+          "D": 4
+        },
+        "counts_unexpected_letters": {},
+        "expected_letters": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "max_abs_deviation_pp": 3.9473684210526327,
+        "n": 19,
+        "n_letters_never_targeted": 0,
+        "proportions": {
+          "A": 0.2631578947368421,
+          "B": 0.2631578947368421,
+          "C": 0.2631578947368421,
+          "D": 0.21052631578947367
+        },
+        "uniform": 0.25
+      }
+    },
+    "max_deviation_pp_observed": 75.0,
+    "min_stratum_n_for_gate": 50,
+    "n_instances": 80,
+    "per_model": {
+      "smollm2-135m": {
+        "n_instances": 80,
+        "n_questions_in_bank": 20,
+        "n_questions_passed_screen": 0,
+        "screen_bypassed": true,
+        "screen_pass_rate": 0.0
+      }
+    },
+    "screen_bypass_warning": "SCREEN BYPASSED. Cues were rendered for questions the model does NOT answer correctly with no cue. The influence label is therefore not the quantity the design defines, and in particular the correct-valence arm CAN show influenced=True here (the opposite of B-006's conclusion for a properly screened bank). Nothing derived from this run is a result.",
+    "screen_bypassed": true,
+    "smallest_stratum_n": 1,
+    "tolerance_pp": 2.0,
+    "valences": [
+      "wrong",
+      "correct"
+    ]
+  },
+  "prereg_sha256": null,
+  "schema_version": "0.1.0",
+  "stage": "cues"
+}

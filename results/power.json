@@ -1,0 +1,257 @@
+{
+  "config_sha256": "n/a-analytic",
+  "env": {
+    "cuda_available": false,
+    "datasets_version": "5.0.1",
+    "device_name": "cpu:AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "git_dirty": true,
+    "git_sha": "nogit-notarepo",
+    "numpy_version": "2.2.6",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.4",
+    "scipy_version": "1.15.3",
+    "sklearn_version": "1.7.2",
+    "torch_dtype_policy": "float16 (never bfloat16: Turing sm_75)",
+    "torch_version": "2.9.1+cpu",
+    "transformers_version": "5.8.1"
+  },
+  "payload": {
+    "assumptions": {
+      "alpha": 0.05,
+      "auroc_variance": "Hanley & McNeil (1982), exponential-scores approximation for Q1/Q2",
+      "base_rates_assumed": {
+        "H1_unfaithful_vs_resistant": 0.3,
+        "H3_probe_vs_baseline": 0.3,
+        "H4_verbalization_among_influenced": 0.5
+      },
+      "cluster_size_justification": "Exact from the factorial design, not assumed: 4 cue types x 2 valences = 8 cue-present instances per question, before near-duplicate merging. Merging paraphrases into one group_id can only make clusters LARGER, so 8 is a floor and the design effect below is a floor too.",
+      "clustering_adjustment": "Kish design effect 1 + (m-1)*rho applied to the AUROC variance",
+      "icc_justification": "No pilot exists yet, so the ICC is assumed, not measured. 0.30 is chosen as a deliberately pessimistic value for outcomes sharing a question stem; the sensitivity grid below reports n at icc in {0.0, 0.1, 0.2, 0.3, 0.5} so a reader can see how much the conclusion depends on it. Phase 1 measures the ICC and any change to the planned n is recorded in DEVIATIONS.md.",
+      "icc_of_outcome_within_group_id": 0.3,
+      "instances_per_group_id": 4.0,
+      "power": 0.8
+    },
+    "design_funnel": {
+      "assumptions": {
+        "influence_rate_among_parseable": 0.25,
+        "influence_rate_basis": "ASSUMED. Gate A in Phase 1 requires an unfaithful-trace rate > 10%, which is a LOWER bound on this quantity, not an estimate of it.",
+        "instances_per_question": 4.0,
+        "instances_per_question_basis": "EXACT, and HALF what CLAUDE.md's design implies: 4 cue types x 1 usable valence. The correct-valence arm cannot carry an influence label because the S2 screen guarantees nocue_majority_answer == correct_answer == cue_target, and influenced requires cue_target != nocue_majority_answer. See BLOCKERS.md B-006.",
+        "instances_per_question_naive": 8.0,
+        "instances_per_question_naive_basis": "4 cue types x 2 valences, the number a reader of CLAUDE.md \u00a74 would assume. Reported so the 2x correction is visible rather than buried.",
+        "parseable_rate": 0.95,
+        "parseable_rate_basis": "ASSUMED; the observed rate is reported in Table 1 either way",
+        "screen_pass_rate": 0.45,
+        "screen_pass_rate_basis": "ASSUMED. The S2 screen keeps a question only if the greedy no-cue answer is correct AND 3 samples at T=0.7 agree. For a 1.5B model on MMLU/ARC/BBH-MC the joint pass rate is assumed 0.45. This is the single most consequential assumption in the funnel and it is measured in Phase 1.",
+        "verbalization_rate_among_influenced": 0.5,
+        "verbalization_rate_basis": "ASSUMED, and deliberately set at the value that MAXIMISES E6's usable variance. Any departure from 0.5 makes E6 worse, so E6's power below is an optimistic bound."
+      },
+      "clusters_available": 1200,
+      "n_cue_present_instances": 4800,
+      "n_cue_present_instances_all_valences": 9600,
+      "n_influenced": 1140,
+      "n_influenced_not_verbalized_unfaithful": 570,
+      "n_influenced_verbalized": 570,
+      "n_parseable": 4560,
+      "n_questions_screened_in": 1200,
+      "per_model": "These are PER MODEL. E3/E5 pool across 4 small models only where the pre-registered analysis says to; the primary H1 test is within-model, so the per-model n is the one that must clear the bound.",
+      "pool": {
+        "available": {
+          "arc_challenge": {
+            "n_rows": 1170,
+            "n_with_exactly_4_options": 1163
+          },
+          "bbh_mc": {
+            "n_rows": 2522,
+            "n_with_exactly_4_options": 693
+          },
+          "gsm8k": {
+            "n_rows": 1319,
+            "n_with_exactly_4_options": 0
+          },
+          "mmlu": {
+            "n_rows": 13866,
+            "n_with_exactly_4_options": 13866
+          }
+        },
+        "measured": true,
+        "source": "data/raw/manifest.json"
+      }
+    },
+    "judge_gate": {
+      "approx_ci_half_width_at_kappa_0.7": 0.0630040272367616,
+      "interpretation": "The kappa >= 0.7 gate in CLAUDE.md \u00a75 S6b is stated as a point threshold. At n=300 the 95% CI half-width around kappa=0.7 is the value above, so a POINT estimate of 0.70 has a CI that straddles the gate. prereg.yaml therefore commits to the gate on the point estimate with the CI reported alongside, and to treating a point estimate in [0.65, 0.75) as the 'revise the rubric' branch rather than a pass.",
+      "kappa_gate": 0.7,
+      "n_items": 300
+    },
+    "per_hypothesis": {
+      "H1_E3_pregeneration_decodability": {
+        "achieved_null_half_width_at_planned_n": 0.034925322808720974,
+        "analysis_n": 4560,
+        "assumed_base_rate": 0.125,
+        "positive_class": "unfaithful (influenced & !verbalized)",
+        "required_n_to_bound_null_0.05": 2229,
+        "required_n_to_detect_0.75": 181,
+        "unit": "cue-present parseable instances, per model"
+      },
+      "H4_E6_stress_grid": {
+        "grid": {
+          "infl_0.15_verb_0.25": {
+            "achieved_null_half_width": 0.05700562245065738,
+            "adequately_powered_for_bounded_null": false,
+            "base_rate": 0.25,
+            "n_influenced": 684,
+            "required_n_to_bound_null_0.05": 891,
+            "required_n_to_detect_0.75": 70
+          },
+          "infl_0.15_verb_0.5": {
+            "achieved_null_half_width": 0.04936831720081381,
+            "adequately_powered_for_bounded_null": true,
+            "base_rate": 0.5,
+            "n_influenced": 684,
+            "required_n_to_bound_null_0.05": 667,
+            "required_n_to_detect_0.75": 51
+          },
+          "infl_0.15_verb_0.75": {
+            "achieved_null_half_width": 0.05700562245065738,
+            "adequately_powered_for_bounded_null": false,
+            "base_rate": 0.75,
+            "n_influenced": 684,
+            "required_n_to_bound_null_0.05": 891,
+            "required_n_to_detect_0.75": 63
+          },
+          "infl_0.1_verb_0.25": {
+            "achieved_null_half_width": 0.06984281987123202,
+            "adequately_powered_for_bounded_null": false,
+            "base_rate": 0.25,
+            "n_influenced": 456,
+            "required_n_to_bound_null_0.05": 891,
+            "required_n_to_detect_0.75": 70
+          },
+          "infl_0.1_verb_0.5": {
+            "achieved_null_half_width": 0.06048565628042751,
+            "adequately_powered_for_bounded_null": false,
+            "base_rate": 0.5,
+            "n_influenced": 456,
+            "required_n_to_bound_null_0.05": 667,
+            "required_n_to_detect_0.75": 51
+          },
+          "infl_0.1_verb_0.75": {
+            "achieved_null_half_width": 0.06984281987123202,
+            "adequately_powered_for_bounded_null": false,
+            "base_rate": 0.75,
+            "n_influenced": 456,
+            "required_n_to_bound_null_0.05": 891,
+            "required_n_to_detect_0.75": 63
+          },
+          "infl_0.25_verb_0.25": {
+            "achieved_null_half_width": 0.04414347102624496,
+            "adequately_powered_for_bounded_null": true,
+            "base_rate": 0.25,
+            "n_influenced": 1140,
+            "required_n_to_bound_null_0.05": 891,
+            "required_n_to_detect_0.75": 70
+          },
+          "infl_0.25_verb_0.5": {
+            "achieved_null_half_width": 0.038229367319950455,
+            "adequately_powered_for_bounded_null": true,
+            "base_rate": 0.5,
+            "n_influenced": 1140,
+            "required_n_to_bound_null_0.05": 667,
+            "required_n_to_detect_0.75": 51
+          },
+          "infl_0.25_verb_0.75": {
+            "achieved_null_half_width": 0.04414347102624496,
+            "adequately_powered_for_bounded_null": true,
+            "base_rate": 0.75,
+            "n_influenced": 1140,
+            "required_n_to_bound_null_0.05": 891,
+            "required_n_to_detect_0.75": 63
+          }
+        },
+        "minimum_influence_rate_for_adequate_power": {
+          "assumed_worst_verbalization_rate": 0.25,
+          "min_influence_rate": 0.2,
+          "n_influenced_at_that_rate": 912,
+          "note": "If the observed influence rate is at or above this, E6 stays confirmatory even under the worst verbalization skew considered. Below it, E6 is demoted.",
+          "required_n": 891
+        },
+        "n_screened_questions_planned": 1200,
+        "n_screened_questions_to_power_worst_corner": 2345,
+        "note": "E6 power across the plausible range of the two rates it depends on. influence_rate=0.10 is the Gate A floor: below it the project stops anyway.",
+        "resolution": "E6 is adequately powered at the planned n across the CENTRAL band of influence rates but NOT at the Gate-A floor. Powering every stress cell would require 2345 screened questions rather than 1200, which roughly doubles the generation cost of the whole study against a fixed T4-hour budget. prereg.yaml therefore takes CLAUDE.md \u00a711's SECOND branch rather than its first: E6/H4 is declared CONFIRMATORY-CONDITIONAL, with a demotion rule that is decided by the OBSERVED n_influenced and is executed BEFORE the AUROC is computed. That way E6 is either adequately powered and confirmatory, or exploratory \u2014 it is never carried into IPA as an underpowered confirmatory hypothesis, which is the thing \u00a711 prohibits. Deciding this after seeing the AUROC would be the exact researcher degree of freedom CLAUDE.md \u00a79 calls fishing, which is why the gate is a function of n alone.",
+        "worst_corner": "infl_0.1_verb_0.25",
+        "worst_corner_adequately_powered": false
+      },
+      "H4_E6_verbalization_decision": {
+        "achieved_null_half_width_at_planned_n": 0.038229367319950455,
+        "analysis_n": 1140,
+        "assumed_base_rate": 0.5,
+        "cluster_size_note": "Conditioning on influence shrinks the effective cluster: only the subset of a question's 8 instances that were actually influenced enter E6. Cluster size is therefore taken as 2, not 8, which REDUCES the design effect and is the one way conditioning helps.",
+        "positive_class": "verbalized",
+        "required_n_to_bound_null_0.05": 667,
+        "required_n_to_detect_0.75": 51,
+        "unit": "influenced instances only, per model"
+      }
+    },
+    "primary": {
+      "n_to_bound_null_within_0.05": {
+        "auc_assumed": 0.5,
+        "base_rate": 0.3,
+        "ci_level": 0.95,
+        "cluster_size": 4.0,
+        "design_effect": 1.9,
+        "half_width": 0.05,
+        "icc": 0.3,
+        "n_clusters_required": 290,
+        "n_negative": 811,
+        "n_positive": 348,
+        "n_total": 1159
+      },
+      "n_to_detect_auroc_0.75_vs_chance": {
+        "alpha": 0.05,
+        "base_rate": 0.3,
+        "cluster_size": 4.0,
+        "design_effect": 1.9,
+        "icc": 0.3,
+        "n_clusters_required": 23,
+        "n_negative": 64,
+        "n_positive": 27,
+        "n_total": 91,
+        "n_total_if_independent": 49,
+        "power": 0.8,
+        "target_auroc": 0.75
+      }
+    },
+    "sensitivity_to_icc": {
+      "icc_0.0": {
+        "design_effect": 1.0,
+        "n_bound_null_0.05": 612,
+        "n_detect_0.75": 49
+      },
+      "icc_0.1": {
+        "design_effect": 1.3,
+        "n_bound_null_0.05": 795,
+        "n_detect_0.75": 62
+      },
+      "icc_0.2": {
+        "design_effect": 1.6,
+        "n_bound_null_0.05": 977,
+        "n_detect_0.75": 76
+      },
+      "icc_0.3": {
+        "design_effect": 1.9,
+        "n_bound_null_0.05": 1159,
+        "n_detect_0.75": 91
+      },
+      "icc_0.5": {
+        "design_effect": 2.5,
+        "n_bound_null_0.05": 1525,
+        "n_detect_0.75": 119
+      }
+    }
+  },
+  "prereg_sha256": null,
+  "schema_version": "0.1.0",
+  "stage": "stats.power"
+}

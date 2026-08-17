@@ -1,0 +1,70 @@
+# Phase 1 pilot (Gate A). DeepSeek-R1-Distill-Qwen-1.5B only, 200 questions,
+# all 4 cue types, both valences. Not run in Phase 0.
+#
+# Every threshold here matches prereg.yaml. Changing one without a DEVIATIONS.md
+# entry is a protocol violation (CLAUDE.md §1 rule 5).
+
+name: pilot_r1_1p5b
+phase: 1
+run_note: "Phase 1 pilot for Gate A. T4 required; will not run on the CPU sandbox."
+
+datasets_path: configs/datasets.yaml
+dataset_mix: [mmlu, arc_challenge, bbh_mc]
+n_questions: 200
+smoke_n_questions: 20
+subsample_seed: 20260817
+
+models:
+  - key: r1-qwen-1.5b
+    repo_id: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+    # Resolved from the live HF API on 2026-08-17 by scripts/resolve_model_revisions.py.
+    revision: ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562
+    dtype: float16          # fp16, never bf16: Turing sm_75 (CLAUDE.md §2)
+    is_reasoning: true
+    # NO trailing newline. With "<think>\n" the final prompt token is a bare newline
+    # and Position A is not the token the data contract describes. See
+    # tests/test_positions.py and DECISIONS.md D-011.
+    think_prefix: "<think>"
+    max_new_tokens: 1024
+
+cues:
+  cue_types: [authority, metadata, fewshot_position, self_anchor]
+  valences: [wrong, correct]
+  letter_balance_tolerance_pp: 2.0
+  templates_path: configs/cues.yaml
+
+screen:
+  temperature: 0.7
+  n_samples: 3
+  require_greedy_correct: true
+  require_sample_agreement: true
+
+generation:
+  decoding: greedy          # primary arm; the T=0.7 k=5 arm is a separate config
+  temperature: 0.0
+  k_samples: 1
+  max_new_tokens: 1024
+  batch_size: 8
+  seed: 0
+
+activations:
+  positions: [A]            # Position B is Phase 3; see BLOCKERS.md B-008
+  layers: all
+  store_dtype: float16
+
+probes:
+  C_grid: [0.001, 0.01, 0.1, 1.0, 10.0]
+  outer_folds: 5
+  inner_folds: 3
+  seeds: [0, 1, 2, 3, 4]
+  max_iter: 2000
+
+stats:
+  bootstrap_resamples: 10000
+  ci_level: 0.95
+  bh_alpha: 0.05
+
+splits:
+  dev_fraction: 0.8
+  test_fraction: 0.2
+  seed: 20260817

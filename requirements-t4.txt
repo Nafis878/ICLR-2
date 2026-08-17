@@ -1,0 +1,13 @@
+# T4 / Colab overlay. Install AFTER requirements.txt, and install the CUDA build
+# of torch instead of the CPU wheel:
+#
+#   pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu126
+#   pip install -r requirements.txt
+#   pip install -r requirements-t4.txt
+#
+# CLAUDE.md §2 constraints that these pins encode:
+#   - NO flash-attn. Turing is sm_75; FA2 needs sm_80+. Use attn sdpa.
+#   - NO bfloat16 anywhere. fp16 only.
+#   - bitsandbytes NF4 is the 7B path (Phase 6 / E7) and works on Turing.
+
+bitsandbytes==0.45.0

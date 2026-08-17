@@ -1,0 +1,63 @@
+{
+  "config_sha256": "6b2eef62a5946ca9a278393b8015ef3311c47a1306b661611a7915b2a929c842",
+  "env": {
+    "cuda_available": false,
+    "datasets_version": "5.0.1",
+    "device_name": "cpu:AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "git_dirty": true,
+    "git_sha": "nogit-nocommits",
+    "numpy_version": "2.2.6",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.4",
+    "scipy_version": "1.15.3",
+    "sklearn_version": "1.7.2",
+    "torch_dtype_policy": "float16 (never bfloat16: Turing sm_75)",
+    "torch_version": "2.9.1+cpu",
+    "transformers_version": "5.8.1"
+  },
+  "payload": {
+    "failed_stages": [],
+    "is_smoke": true,
+    "n_questions": 20,
+    "stages": {
+      "activations": {
+        "seconds": 36.19,
+        "status": "ok"
+      },
+      "cues": {
+        "seconds": 0.77,
+        "status": "ok"
+      },
+      "generate": {
+        "seconds": 162.15,
+        "status": "ok"
+      },
+      "judge": {
+        "seconds": 0.09,
+        "status": "ok"
+      },
+      "probes": {
+        "seconds": 8.91,
+        "status": "ok"
+      },
+      "questions": {
+        "seconds": 19.78,
+        "status": "ok"
+      },
+      "screen": {
+        "seconds": 227.21,
+        "status": "ok"
+      },
+      "splits": {
+        "seconds": 0.1,
+        "status": "ok"
+      }
+    },
+    "tiny_model": true,
+    "wall_clock_seconds": 455.2,
+    "warning": "SMOKE RUN. Every number produced by this pipeline invocation is a schema exercise on a 135M model and is NOT a result. Do not quote anything from it."
+  },
+  "prereg_sha256": null,
+  "schema_version": "0.1.0",
+  "stage": "pipeline"
+}

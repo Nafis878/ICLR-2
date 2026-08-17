@@ -1,0 +1,52 @@
+# Data: raw snapshots and derived artifacts are NOT committed.
+#
+# Two independent reasons, and both matter:
+#   * LICENCE. ARC-Challenge is CC-BY-SA-4.0 and its ShareAlike clause is viral
+#     over an adapted database. Committing question text to a public repo is
+#     redistribution. data/LICENCES.md sets out what a release bundle may contain;
+#     until that bundle is deliberately assembled in Phase 7, ship nothing.
+#   * SIZE. Activation caches are multi-GB fp16 blobs.
+#
+# The manifests and the licence table ARE committed: they are the provenance
+# record (repo ids, pinned revision SHAs, row counts, checksums, licences) and
+# contain no question text. Verified before the first commit.
+#
+# NOTE ON THE PATTERN: `data/**` followed by `!data/raw/manifest.json` does NOT
+# work. Git will not descend into an excluded directory, so a negation for a file
+# inside one is never reached. Each directory on the path has to be re-included
+# explicitly, which is what the stanza below does.
+data/*
+!data/LICENCES.md
+!data/raw/
+data/raw/*
+!data/raw/manifest.json
+!data/questions/
+data/questions/*
+!data/questions/clusters.json
+
+# Activation caches are large fp16 blobs; never commit.
+*.npy
+*.npz
+*.safetensors
+
+# Generated notebooks are committed (they are the Colab runners), but their
+# executed outputs are not.
+notebooks/**/.ipynb_checkpoints/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# HF caches, if a run points them here
+.cache/
+hf_home/
+
+# Scratch
+scratch/
+*.tmp
+*.partial

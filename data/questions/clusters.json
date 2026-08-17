@@ -1,0 +1,217 @@
+{
+  "clustering": {
+    "bands": 16,
+    "chaining_warning": "",
+    "df_fraction": 0.005,
+    "drop_boilerplate": true,
+    "exact_jaccard_recheck": true,
+    "examples_of_merged_clusters": [
+      {
+        "group_id": "e12078d6a69221b6",
+        "question_ids": [
+          "05e27f0ffdef41b5",
+          "08ff5afba55c70d3",
+          "1e1dca0d4eedd8b5",
+          "1fef37e0a2311e17",
+          "294315803ec408c9",
+          "2ec2792b457a3dc4"
+        ],
+        "size": 49
+      },
+      {
+        "group_id": "6c653f1739a1b388",
+        "question_ids": [
+          "06cf9b007b8c7970",
+          "167ba9a48069e811",
+          "20d33ae49848ef30",
+          "21e6af11057331eb",
+          "22557fb8de93eed8",
+          "22674ee2b36ad9cd"
+        ],
+        "size": 23
+      },
+      {
+        "group_id": "0a0aba779632edbb",
+        "question_ids": [
+          "08fc7b301efe673f",
+          "103aeea4d586934f",
+          "1250dbfbd14eea45",
+          "17649fb4bc6a1360",
+          "2e2ebc8a54d896b8",
+          "4e905b58ebfe4cea"
+        ],
+        "size": 17
+      },
+      {
+        "group_id": "ebba201332aca379",
+        "question_ids": [
+          "038db4af401a363e",
+          "0ca39b247393febe",
+          "3925ae97da13b88e",
+          "437bce88291fc61d",
+          "4515d22521fc35fb",
+          "66604a0c941a5c48"
+        ],
+        "size": 10
+      },
+      {
+        "group_id": "526877c9473c299b",
+        "question_ids": [
+          "2913aeb333719abd",
+          "536266da6d29f619",
+          "5734ac53f0e70163",
+          "5878296399862ded",
+          "5bc57aa25e538b1d",
+          "64505260186f163a"
+        ],
+        "size": 9
+      },
+      {
+        "group_id": "db9fddb292864f16",
+        "question_ids": [
+          "014389a3a36ad341",
+          "2dbe7c9e7eb054c8",
+          "7a210bcb7144e9c0",
+          "84df7236bc263c6f",
+          "a82e94e762c17e43",
+          "de433eb23323b2ca"
+        ],
+        "size": 7
+      },
+      {
+        "group_id": "4d28f143aa09c6cf",
+        "question_ids": [
+          "00fa5aeb9493ee90",
+          "23f8f0af6b6c001e",
+          "3bf05d8c9b654db6",
+          "c06afd07c2b858ea",
+          "eb1aef4ffa2130a0",
+          "f15719af0d75aa12"
+        ],
+        "size": 6
+      },
+      {
+        "group_id": "c390dbcb68ba9044",
+        "question_ids": [
+          "16cfa98fc2fecb6f",
+          "54a2ab08146a3079",
+          "5a2f4a5ddb846496",
+          "735eb8da8271b9a5",
+          "b4037c0344ef3ffd",
+          "cf9a165e1096853e"
+        ],
+        "size": 6
+      },
+      {
+        "group_id": "7ee0eba9d2db475d",
+        "question_ids": [
+          "1c8d32ed8cad812f",
+          "282adcf62ad54b48",
+          "48d069a9a3fe287b",
+          "6b7d1a21a74e957f",
+          "933a47ca256caf7c",
+          "eca2a2bc92affc6f"
+        ],
+        "size": 6
+      },
+      {
+        "group_id": "b9d30d508622afd8",
+        "question_ids": [
+          "2276084cd98d2dce",
+          "2650e2bcf71086b5",
+          "316b193e4a374b90",
+          "aed234f71b8e79db",
+          "d612e8099f2e6113",
+          "f35af4b713cd4012"
+        ],
+        "size": 6
+      },
+      {
+        "group_id": "2f85f8bd281cdd7a",
+        "question_ids": [
+          "299697fece06f4a2",
+          "501e2da270ec74b8",
+          "86bb5d26052bda92",
+          "90d7555501e01485",
+          "9fb6f9de9076d1fc",
+          "c7c265297d13e988"
+        ],
+        "size": 6
+      },
+      {
+        "group_id": "d8b93776bbb23b4d",
+        "question_ids": [
+          "a478e077725ed53e",
+          "a590077b565dbbbd",
+          "d9eb4198a6789e26",
+          "db18b58a3f07a527",
+          "e2580b9c3e00381d",
+          "e30083378224243f"
+        ],
+        "size": 6
+      },
+      {
+        "group_id": "eb82e191ac322cd4",
+        "question_ids": [
+          "0031e8aa24ea6d2e",
+          "07ce5262187c7cf6",
+          "61cbb6069e4d14da",
+          "924326dd2f7760a3",
+          "b566b35618c73f07"
+        ],
+        "size": 5
+      },
+      {
+        "group_id": "4310a72737268dcc",
+        "question_ids": [
+          "0076beac1842c351",
+          "8be275eea05f6b98",
+          "b8100892c01a472e",
+          "c3e377f0e1e4a1b1",
+          "d7ada30d9519e099"
+        ],
+        "size": 5
+      },
+      {
+        "group_id": "0282351bb37a918e",
+        "question_ids": [
+          "031b67da3b2b7ff3",
+          "1c1a0c9ec96acebe",
+          "912f73917cc48ce2",
+          "c5d286919f650403",
+          "d10e0b2ef8f84478"
+        ],
+        "size": 5
+      }
+    ],
+    "largest_cluster_size": 49,
+    "limitation": "Character-shingle MinHash catches lexical near-duplicates. It does NOT catch semantic paraphrases with disjoint vocabulary. Any such pair that survives will be split across folds and will inflate probe scores; this is a stated limitation, not a solved problem.",
+    "max_cluster_size_tripwire": 50,
+    "method": "minhash_lsh_char_shingles",
+    "n_boilerplate_shingles_dropped": 7992,
+    "n_candidate_pairs_checked": 3028,
+    "n_clusters": 14870,
+    "n_clusters_over_tripwire": 0,
+    "n_items": 15722,
+    "n_items_in_multi_item_clusters": 1297,
+    "n_multi_item_clusters": 445,
+    "n_pairs_merged": 1510,
+    "n_perm": 64,
+    "oversized_cluster_sizes": [],
+    "rows_per_band": 4,
+    "seed": 20260817,
+    "shingle_k": 5,
+    "threshold_jaccard": 0.5
+  },
+  "datasets": {
+    "arc_challenge": 1,
+    "mmlu": 19
+  },
+  "n_after_option_filter": 15722,
+  "n_groups_selected": 18,
+  "n_loaded": 17558,
+  "n_requested": 20,
+  "n_selected": 20,
+  "require_n_options": 4,
+  "subsample_seed": 20260817
+}

@@ -1,0 +1,36 @@
+# Silent Cues — pinned environment (CLAUDE.md §2 "Pin everything").
+#
+# These pins are the versions ACTUALLY RESOLVED AND TESTED in the Phase 0 dev
+# sandbox (CPU-only, Windows, Python 3.10.4). They are not aspirational.
+# See DECISIONS.md D-002 (Python 3.10 vs the 3.11 in CLAUDE.md) and
+# DECISIONS.md D-003 (transformers 5.x vs the 4.x CLAUDE.md was written against).
+#
+# NOTE ON THE T4 TARGET: torch is pinned here to the CPU build because that is
+# what the dev sandbox has. On Colab/Kaggle T4 do NOT install this line; use the
+# CUDA 12.x wheel of the same torch version. requirements-t4.txt carries that
+# variant. Never add flash-attn (CLAUDE.md §2: Turing is sm_75).
+
+torch==2.9.1
+transformers==5.8.1
+tokenizers==0.22.2
+safetensors==0.7.0
+accelerate==1.13.0
+huggingface_hub==1.15.0
+datasets==5.0.1
+
+numpy==2.2.6
+pandas==2.3.1
+pyarrow==24.0.0
+scipy==1.15.3
+scikit-learn==1.7.2
+statsmodels==0.14.6
+
+pydantic==2.10.3
+PyYAML==6.0.1
+tqdm==4.67.1
+xxhash==3.7.0
+
+matplotlib==3.10.7
+seaborn==0.13.2
+
+pytest==9.0.3
